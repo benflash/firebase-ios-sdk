@@ -22,7 +22,7 @@ import Testing
 
 // MARK: - Mock URL Protocol
 
-final class MockStreamURLProtocol: URLProtocol, @unchecked Sendable {
+final class MockStreamURLProtocol: URLProtocol {
   typealias Handler = @Sendable (URLRequest, MockStreamURLProtocol) throws -> Void
 
   private static let lock = NSLock()

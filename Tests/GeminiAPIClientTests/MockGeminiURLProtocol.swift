@@ -19,7 +19,7 @@ import Foundation
 #endif
 
 /// A custom `URLProtocol` for mocking network responses in Gemini API client tests.
-final class MockGeminiURLProtocol: URLProtocol, @unchecked Sendable {
+final class MockGeminiURLProtocol: URLProtocol {
   typealias Handler = @Sendable (URLRequest, MockGeminiURLProtocol) throws -> Void
 
   private static let lock = NSLock()

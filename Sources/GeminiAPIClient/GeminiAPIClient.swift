@@ -16,7 +16,7 @@ import HTTPStreamingClient
 
 #if canImport(FoundationEssentials) && canImport(FoundationNetworking)
   import FoundationEssentials
-  package import FoundationNetworking
+  import FoundationNetworking
   import Foundation
 #else
   import Foundation
