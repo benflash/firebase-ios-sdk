@@ -28,11 +28,27 @@ let package = Package(
   targets: [
     .target(
       name: "GeminiForFoundationModels",
+      dependencies: [
+        "GeminiAPIClient"
+      ]
     ),
     .testTarget(
       name: "GeminiForFoundationModelsTests",
       dependencies: [
         "GeminiForFoundationModels"
+      ]
+    ),
+    .target(
+      name: "GeminiAPIClient",
+      dependencies: [
+        "HTTPStreamingClient"
+      ]
+    ),
+    .testTarget(
+      name: "GeminiAPIClientTests",
+      dependencies: [
+        "GeminiAPIClient",
+        "HTTPStreamingClient",
       ]
     ),
     .target(
