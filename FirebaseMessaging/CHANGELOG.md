@@ -1,3 +1,6 @@
+# Unreleased
+- [changed] Enforce `NSSecureCoding` when unarchiving registration tokens from the keychain.
+
 # 12.18.0
 - [fixed] Fix an issue where new FCM registration processing was not invoked
   when `FirebaseMessagingInstallationIdEnabled` was set to `YES` and a legacy token
