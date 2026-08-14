@@ -26,7 +26,7 @@ private typealias GenerateContentResponse = GenerateContentAPI.GenerateContentRe
 private typealias Content = GenerateContentAPI.Content
 private typealias Part = GenerateContentAPI.Part
 
-// MARK: - Live Gemini API Integration Tests
+// MARK: - Gemini API Integration Tests
 
 @Suite("GeminiAPIClient Integration Tests")
 struct GeminiAPIClientIntegrationTests {
@@ -43,7 +43,7 @@ struct GeminiAPIClientIntegrationTests {
       "Requires GOOGLE_API_KEY or GEMINI_API_KEY environment variable"
     )
   )
-  func liveStreamGenerateContentSimplePrompt() async throws {
+  func streamGenerateContentSimplePrompt() async throws {
     let client = GeminiAPIClient(model: "gemini-3.5-flash-lite")
     let request = GenerateContentRequest(prompt: "Reply with the single word 'HELLO'.")
 
@@ -68,7 +68,7 @@ struct GeminiAPIClientIntegrationTests {
       "Requires GOOGLE_API_KEY or GEMINI_API_KEY environment variable"
     )
   )
-  func liveStreamGenerateContentMultiTurn() async throws {
+  func streamGenerateContentMultiTurn() async throws {
     let client = GeminiAPIClient(model: "gemini-3.5-flash-lite")
     let contents = [
       Content(role: "user", text: "My favorite color is teal."),
@@ -98,7 +98,7 @@ struct GeminiAPIClientIntegrationTests {
       "Requires GOOGLE_API_KEY or GEMINI_API_KEY environment variable"
     )
   )
-  func liveStreamGenerateContentWithSystemInstruction() async throws {
+  func streamGenerateContentWithSystemInstruction() async throws {
     let client = GeminiAPIClient(model: "gemini-3.5-flash-lite")
     let systemInstruction = Content(parts: [Part(text: "Always speak like a 17th-century pirate.")])
     let request = GenerateContentRequest(
@@ -126,7 +126,7 @@ struct GeminiAPIClientIntegrationTests {
       "Requires GOOGLE_API_KEY or GEMINI_API_KEY environment variable"
     )
   )
-  func liveStreamGenerateContentInvalidModelNameThrows() async throws {
+  func streamGenerateContentInvalidModelNameThrows() async throws {
     let client = GeminiAPIClient(model: "invalid-nonexistent-model-name")
     let request = GenerateContentRequest(prompt: "Hello")
 
@@ -148,7 +148,7 @@ struct GeminiAPIClientIntegrationTests {
       "Requires GOOGLE_API_KEY or GEMINI_API_KEY environment variable"
     )
   )
-  func liveStreamGenerateContentRateLimitThrows() async throws {
+  func streamGenerateContentRateLimitThrows() async throws {
     let client = GeminiAPIClient(model: "gemini-3.1-pro-preview")
     let request = GenerateContentRequest(prompt: "Hello")
 
@@ -171,7 +171,7 @@ struct GeminiAPIClientIntegrationTests {
       "Requires GOOGLE_API_KEY or GEMINI_API_KEY environment variable"
     )
   )
-  func liveStreamGenerateContentTimeoutThrows() async throws {
+  func streamGenerateContentTimeoutThrows() async throws {
     let configuration = URLSessionConfiguration.ephemeral
     configuration.timeoutIntervalForRequest = 0.001
     let httpClient = HTTPStreamingClient(configuration: configuration)
